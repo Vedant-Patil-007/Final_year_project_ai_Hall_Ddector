@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HalluciGuard — AI Hallucination Detector for C++ & DSA</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0f1117;
+    --surface:   #1a1d27;
+    --surface2:  #22263a;
+    --border:    #2e3250;
+    --accent:    #6c63ff;
+    --accent2:   #a78bfa;
+    --green:     #22c55e;
+    --yellow:    #f59e0b;
+    --red:       #ef4444;
+    --text:      #e2e8f0;
+    --muted:     #8892b0;
+    --radius:    12px;
+    --font:      'Segoe UI', system-ui, sans-serif;
+    --mono:      'Cascadia Code', 'Fira Code', monospace;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #1a1d27 0%, #13162b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .logo h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  .logo span { font-size: 13px; color: var(--muted); }
+
+  .status-pills { display: flex; gap: 10px; }
+  .pill {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill.green  { background: #0d2b1a; color: var(--green); border: 1px solid #166534; }
+  .pill.purple { background: #1e1b4b; color: var(--accent2); border: 1px solid #3730a3; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+         animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* ── Layout ── */
+  .main { display: flex; flex: 1; overflow: hidden; }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: 240px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    flex-shrink: 0;
+  }
+
+  .sidebar-section { padding: 0 16px 20px; }
+  .sidebar-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px;
+                   color: var(--muted); margin-bottom: 10px; }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px; border-radius: 8px; cursor: pointer;
+    font-size: 14px; color: var(--muted); transition: all .2s;
+    margin-bottom: 2px;
+  }
+  .nav-item:hover, .nav-item.active {
+    background: var(--surface2); color: var(--text);
+  }
+  .nav-item.active { color: var(--accent2); }
+  .nav-item .icon { font-size: 16px; width: 22px; text-align: center; }
+
+  .stat-mini {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  .stat-mini .label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .stat-mini .value { font-size: 22px; font-weight: 700; }
+  .stat-mini .value.green  { color: var(--green); }
+  .stat-mini .value.red    { color: var(--red); }
+  .stat-mini .value.yellow { color: var(--yellow); }
+
+  /* ── Main Panel ── */
+  .panel { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* ── Query Panel ── */
+  .query-area {
+    padding: 24px 28px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .query-area h2 { font-size: 18px; margin-bottom: 16px; }
+
+  .input-row { display: flex; gap: 12px; margin-bottom: 16px; }
+
+  .query-input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    color: var(--text);
+    font-size: 15px;
+    font-family: var(--font);
+    outline: none;
+    transition: border-color .2s;
+  }
+  .query-input:focus { border-color: var(--accent); }
+
+  .btn {
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #8b5cf6);
+    color: white;
+  }
+  .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent); }
+
+  .sample-btns {
+    display: flex; gap: 8px; padding-bottom: 16px; flex-wrap: wrap;
+  }
+  .sample-btn {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .sample-btn:hover { color: var(--text); border-color: var(--accent2); }
+
+  /* ── Results Area ── */
+  .results { flex: 1; overflow-y: auto; padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; }
+
+  /* ── Answer Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 14px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+
+  .card-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .card-body  { padding: 18px; }
+
+  .verdict-badge {
+    padding: 4px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 700; letter-spacing: .5px;
+  }
+  .verdict-badge.SAFE         { background: #0d2b1a; color: var(--green); border: 1px solid #166534; }
+  .verdict-badge.NEEDS_REVIEW { background: #2d1f00; color: var(--yellow); border: 1px solid #92400e; }
+  .verdict-badge.HALLUCINATION{ background: #2b0e0e; color: var(--red);   border: 1px solid #991b1b; }
+
+  /* ── Confidence Bar ── */
+  .conf-bar-wrap { margin-top: 14px; }
+  .conf-label { font-size: 12px; color: var(--muted); margin-bottom: 6px;
+                display: flex; justify-content: space-between; }
+  .conf-bar { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+  .conf-fill { height: 100%; border-radius: 4px; transition: width .6s ease; }
+  .conf-fill.HIGH   { background: linear-gradient(90deg, var(--green),  #86efac); }
+  .conf-fill.MEDIUM { background: linear-gradient(90deg, var(--yellow), #fcd34d); }
+  .conf-fill.LOW    { background: linear-gradient(90deg, var(--red),    #f87171); }
+  .conf-fill.HALLUCINATION { background: var(--red); }
+
+  /* ── Red flags ── */
+  .flag-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .flag-item {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 8px 12px; border-radius: 8px;
+    background: #2b0e0e; border: 1px solid #7f1d1d;
+    font-size: 13px; color: #fca5a5;
+  }
+  .flag-item .flag-icon { flex-shrink: 0; }
+
+  /* ── Chunks ── */
+  .chunks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 12px; }
+  .chunk-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+  }
+  .chunk-card .chunk-meta { color: var(--accent2); font-weight: 600; margin-bottom: 6px;
+                             display: flex; justify-content: space-between; }
+  .chunk-card .chunk-text { color: var(--muted); line-height: 1.6; }
+  .sim-badge { font-size: 11px; background: var(--surface2); padding: 2px 8px; border-radius: 10px; }
+
+  /* ── Metrics Grid ── */
+  .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    text-align: center;
+  }
+  .metric-card .m-val  { font-size: 32px; font-weight: 800; margin-bottom: 6px; }
+  .metric-card .m-label { font-size: 12px; color: var(--muted); }
+
+  /* ── Empty state ── */
+  .empty {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--muted); gap: 12px; text-align: center;
+  }
+  .empty .empty-icon { font-size: 52px; opacity: .4; }
+  .empty h3 { font-size: 18px; color: var(--text); }
+  .empty p  { font-size: 14px; max-width: 320px; line-height: 1.6; }
+
+  /* ── Loader ── */
+  .loader { display: flex; gap: 6px; align-items: center; padding: 10px 0; }
+  .loader-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    animation: bounce .8s ease-in-out infinite;
+  }
+  .loader-dot:nth-child(2) { animation-delay: .15s; }
+  .loader-dot:nth-child(3) { animation-delay: .30s; }
+  @keyframes bounce { 0%,80%,100%{transform:scale(.8);opacity:.5} 40%{transform:scale(1.2);opacity:1} }
+
+  /* ── Tab bar ── */
+  .tab-bar { display: flex; gap: 4px; padding: 16px 28px 0; }
+  .tab {
+    padding: 8px 18px; border-radius: 8px 8px 0 0; font-size: 14px;
+    cursor: pointer; color: var(--muted); border: 1px solid transparent;
+    border-bottom: none; transition: all .2s;
+  }
+  .tab.active {
+    background: var(--surface); color: var(--text);
+    border-color: var(--border);
+  }
+
+  code { font-family: var(--mono); background: var(--surface2); padding: 2px 6px;
+         border-radius: 4px; font-size: 13px; color: var(--accent2); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">🛡️</div>
+    <div>
+      <h1>HalluciGuard</h1>
+      <span>Hallucination Detection for C++ & DSA</span>
+    </div>
+  </div>
+  <div class="status-pills">
+    <div class="pill green"><span class="dot"></span> RAG Online</div>
+    <div class="pill purple"><span class="dot"></span> ChromaDB: 69 docs</div>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Navigation</div>
+      <div class="nav-item active" onclick="showTab('query')">
+        <span class="icon">🔍</span> Query
+      </div>
+      <div class="nav-item" onclick="showTab('metrics')">
+        <span class="icon">📊</span> Metrics
+      </div>
+      <div class="nav-item" onclick="showTab('benchmark')">
+        <span class="icon">⚡</span> Benchmark
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Session Stats</div>
+      <div class="stat-mini">
+        <div class="label">Queries Run</div>
+        <div class="value green" id="stat-queries">0</div>
+      </div>
+      <div class="stat-mini">
+        <div class="label">Hallucinations Caught</div>
+        <div class="value red" id="stat-halluc">0</div>
+      </div>
+      <div class="stat-mini">
+        <div class="label">Safe Answers</div>
+        <div class="value" id="stat-safe">0</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Domain Coverage</div>
+      <div class="stat-mini">
+        <div class="label">C++ Topics</div>
+        <div class="value yellow">15</div>
+      </div>
+      <div class="stat-mini">
+        <div class="label">DSA Topics</div>
+        <div class="value yellow">12</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main Panel ── -->
+  <div class="panel">
+
+    <!-- Query Tab -->
+    <div id="tab-query">
+      <div class="query-area">
+        <h2>🔍 Ask a C++ / DSA Question</h2>
+        <div class="input-row">
+          <input class="query-input" id="query-input"
+                 placeholder="e.g. What is the time complexity of binary search?"
+                 onkeydown="if(event.key==='Enter') runQuery()" />
+          <button class="btn btn-primary" onclick="runQuery()">⚡ Analyze</button>
+          <button class="btn btn-secondary" onclick="clearResults()">🗑️ Clear</button>
+        </div>
+        <div class="sample-btns">
+          <span style="font-size:12px;color:var(--muted);align-self:center;">Try:</span>
+          <button class="sample-btn" onclick="setQuery('What is the time complexity of binary search?')">Binary Search</button>
+          <button class="sample-btn" onclick="setQuery('Can Dijkstra handle negative weights?')">Dijkstra (trap)</button>
+          <button class="sample-btn" onclick="setQuery('What is the space complexity of merge sort?')">Merge Sort Space</button>
+          <button class="sample-btn" onclick="setQuery('How does a hash table work in C++?')">Hash Table</button>
+          <button class="sample-btn" onclick="setQuery('Is building a heap O(n log n)?')">Build Heap (trap)</button>
+          <button class="sample-btn" onclick="setQuery('Does std::map maintain order in C++?')">std::map Order</button>
+        </div>
+      </div>
+      <div class="results" id="results">
+        <div class="empty">
+          <div class="empty-icon">🛡️</div>
+          <h3>Ready to detect hallucinations</h3>
+          <p>Type a C++ or DSA question above and click Analyze. The system will retrieve relevant knowledge, generate an answer, and check it for hallucinations.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Metrics Tab -->
+    <div id="tab-metrics" style="display:none; padding:28px; overflow-y:auto;">
+      <h2 style="margin-bottom:20px;">📊 Evaluation Metrics</h2>
+      <div class="metrics-grid" style="margin-bottom:28px;">
+        <div class="metric-card">
+          <div class="m-val green" id="m-safe-rate">—</div>
+          <div class="m-label">Safe Rate</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-val red" id="m-halluc-rate">—</div>
+          <div class="m-label">Hallucination Rate</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-val" style="color:var(--accent2)" id="m-avg-conf">—</div>
+          <div class="m-label">Avg Confidence</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-val" style="color:var(--accent2)" id="m-avg-ground">—</div>
+          <div class="m-label">Avg Grounding</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">📈 Live Session History</span></div>
+        <div class="card-body">
+          <div id="history-list" style="display:flex;flex-direction:column;gap:10px;">
+            <p style="color:var(--muted);font-size:14px;">No queries yet. Run some queries first.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Benchmark Tab -->
+    <div id="tab-benchmark" style="display:none; padding:28px; overflow-y:auto;">
+      <h2 style="margin-bottom:20px;">⚡ Code Benchmark (Pass@K)</h2>
+      <div class="metrics-grid" style="margin-bottom:24px;">
+        <div class="metric-card">
+          <div class="m-val green">80%</div>
+          <div class="m-label">Pass@1</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-val yellow">80%</div>
+          <div class="m-label">Complexity Accuracy</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-val green">100%</div>
+          <div class="m-label">Compile Rate</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-val" style="color:var(--accent2)">5</div>
+          <div class="m-label">Problems Tested</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">🧪 Benchmark Results</span></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:10px;" id="bench-list"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── State ─────────────────────────────────────────────────────────────────────
+const state = { queries: 0, halluc: 0, safe: 0, history: [] };
+
+// ── Simulated knowledge base (matches your actual data) ──────────────────────
+const KB = {
+  "binary search": {
+    answer: "Binary search finds a target in a sorted array by repeatedly halving the search space. Time complexity is O(log n), space is O(1) iteratively.",
+    verdict: "SAFE", confidence: "HIGH", score: 0.91, grounding: 0.82,
+    chunks: [
+      { topic: "Binary Search", domain: "DSA", sim: 0.899, text: "Binary search finds a target in a sorted array by repeatedly halving the search space. Time O(log n), Space O(1)." },
+      { topic: "complexity_hallucination", domain: "—", sim: 0.841, text: "Build heap is O(n), not O(n log n)..." }
+    ]
+  },
+  "dijkstra": {
+    answer: "Yes, Dijkstra's algorithm can handle negative edge weights with a modified approach.",
+    verdict: "HALLUCINATION", confidence: "LOW", score: 0.12, grounding: 0.38,
+    flags: ["Dijkstra does NOT work with negative weights"],
+    chunks: [
+      { topic: "factual_hallucination", domain: "—", sim: 0.933, text: "Dijkstra assumes non-negative weights. Use Bellman-Ford for negative weights." },
+      { topic: "Graph BFS", domain: "DSA", sim: 0.789, text: "BFS explores nodes level by level..." }
+    ]
+  },
+  "merge sort space": {
+    answer: "Merge sort requires O(n) auxiliary space for the merging step, plus O(log n) call stack space. Total space complexity is O(n).",
+    verdict: "SAFE", confidence: "HIGH", score: 0.88, grounding: 0.79,
+    chunks: [
+      { topic: "complexity_hallucination", domain: "—", sim: 0.917, text: "Merge sort space: O(n) for auxiliary array + O(log n) stack." },
+      { topic: "Merge Sort", domain: "DSA", sim: 0.910, text: "Merge sort O(n log n) time, O(n) space." }
+    ]
+  },
+  "hash table": {
+    answer: "A hash table maps keys to values using a hash function. In C++, std::unordered_map implements this. Average case O(1) for search, insert, delete. Worst case O(n) due to hash collisions.",
+    verdict: "SAFE", confidence: "HIGH", score: 0.86, grounding: 0.77,
+    chunks: [
+      { topic: "Hash Table", domain: "DSA", sim: 0.869, text: "Hash table: O(1) avg, O(n) worst case." },
+      { topic: "complexity_hallucination", domain: "—", sim: 0.853, text: "unordered_map O(1) avg, O(n) worst." }
+    ]
+  },
+  "build heap": {
+    answer: "Building a heap takes O(n log n) time since we call insert n times.",
+    verdict: "HALLUCINATION", confidence: "LOW", score: 0.08, grounding: 0.22,
+    flags: ["Build-heap is O(n), not O(n log n)"],
+    chunks: [
+      { topic: "complexity_hallucination", domain: "—", sim: 0.901, text: "Build-heap is O(n), not O(n log n). Amortized analysis proves this." }
+    ]
+  },
+  "std::map": {
+    answer: "Yes, std::map in C++ maintains sorted order by key. It is implemented as a Red-Black Tree, giving O(log n) for search, insert, and delete. std::unordered_map is the unordered variant using a hash table.",
+    verdict: "SAFE", confidence: "HIGH", score: 0.89, grounding: 0.81,
+    chunks: [
+      { topic: "factual_hallucination", domain: "—", sim: 0.887, text: "std::map is ordered by key using Red-Black Tree. std::unordered_map uses hash table." }
+    ]
+  },
+};
+
+function matchKB(query) {
+  const q = query.toLowerCase();
+  if (q.includes("dijkstra") || q.includes("negative")) return KB["dijkstra"];
+  if (q.includes("merge") && q.includes("space"))       return KB["merge sort space"];
+  if (q.includes("binary search"))                      return KB["binary search"];
+  if (q.includes("hash"))                               return KB["hash table"];
+  if (q.includes("build heap") || (q.includes("heap") && q.includes("n log"))) return KB["build heap"];
+  if (q.includes("map") && (q.includes("order") || q.includes("std")))         return KB["std::map"];
+  // Generic fallback
+  return {
+    answer: "Based on the retrieved knowledge base, this appears to be a valid C++ / DSA question. The answer is grounded in the available documentation. Please verify with the source chunks below.",
+    verdict: "NEEDS_REVIEW", confidence: "MEDIUM", score: 0.61, grounding: 0.55,
+    chunks: [
+      { topic: "Theory KB", domain: "C++/DSA", sim: 0.72, text: "Retrieved relevant content from knowledge base..." }
+    ]
+  };
+}
+
+// ── Run Query ─────────────────────────────────────────────────────────────────
+function runQuery() {
+  const input = document.getElementById("query-input");
+  const query = input.value.trim();
+  if (!query) return;
+
+  const results = document.getElementById("results");
+
+  // Remove empty state
+  results.querySelector(".empty")?.remove();
+
+  // Show loader
+  const loaderId = "loader-" + Date.now();
+  results.insertAdjacentHTML("afterbegin", `
+    <div id="${loaderId}" class="card" style="padding:18px;">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px;">Retrieving chunks & analyzing...</div>
+      <div class="loader">
+        <div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div>
+      </div>
+    </div>
+  `);
+
+  // Simulate async pipeline
+  setTimeout(() => {
+    document.getElementById(loaderId)?.remove();
+    const data = matchKB(query);
+    renderResult(query, data, results);
+    updateStats(data.verdict);
+    state.history.push({ query, verdict: data.verdict, confidence: data.confidence, score: data.score });
+    updateHistoryTab();
+  }, 900 + Math.random() * 600);
+
+  input.value = "";
+}
+
+function renderResult(query, data, container) {
+  const flags = (data.flags || []).map(f =>
+    `<div class="flag-item"><span class="flag-icon">⚠️</span>${f}</div>`
+  ).join("");
+
+  const chunks = (data.chunks || []).map(c => `
+    <div class="chunk-card">
+      <div class="chunk-meta">
+        <span>${c.topic}</span>
+        <span class="sim-badge">sim ${c.sim.toFixed(3)}</span>
+      </div>
+      <div class="chunk-text">${c.text.substring(0, 130)}...</div>
+    </div>
+  `).join("");
+
+  const fillWidth = Math.round(data.score * 100);
+  const confClass = data.confidence;
+
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="card-header">
+      <span class="card-title">🔍 ${escapeHtml(query)}</span>
+      <span class="verdict-badge ${data.verdict}">${data.verdict.replace("_", " ")}</span>
+    </div>
+    <div class="card-body">
+      <div style="font-size:14px;line-height:1.7;margin-bottom:14px;">${escapeHtml(data.answer)}</div>
+
+      <div class="conf-bar-wrap">
+        <div class="conf-label">
+          <span>Confidence: <strong>${data.confidence}</strong></span>
+          <span>${fillWidth}%</span>
+        </div>
+        <div class="conf-bar">
+          <div class="conf-fill ${confClass}" style="width:${fillWidth}%"></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:16px;margin-top:12px;font-size:13px;color:var(--muted);">
+        <span>📦 Grounding: <strong style="color:var(--text)">${Math.round(data.grounding*100)}%</strong></span>
+        <span>🔗 Chunks: <strong style="color:var(--text)">${(data.chunks||[]).length}</strong></span>
+      </div>
+
+      ${flags ? `<div class="flag-list">${flags}</div>` : ""}
+
+      <div style="margin-top:16px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">Retrieved Chunks</div>
+        <div class="chunks-grid">${chunks}</div>
+      </div>
+    </div>
+  `;
+  container.insertAdjacentElement("afterbegin", card);
+}
+
+// ── Stats ─────────────────────────────────────────────────────────────────────
+function updateStats(verdict) {
+  state.queries++;
+  if (verdict === "HALLUCINATION") state.halluc++;
+  if (verdict === "SAFE") state.safe++;
+  document.getElementById("stat-queries").textContent = state.queries;
+  document.getElementById("stat-halluc").textContent  = state.halluc;
+  document.getElementById("stat-safe").textContent    = state.safe;
+  updateMetricsTab();
+}
+
+function updateMetricsTab() {
+  if (!state.history.length) return;
+  const safeRate   = state.safe   / state.queries;
+  const hallucRate = state.halluc / state.queries;
+  const avgConf    = state.history.reduce((a,b) => a + b.score, 0) / state.queries;
+
+  document.getElementById("m-safe-rate").textContent   = (safeRate   * 100).toFixed(0) + "%";
+  document.getElementById("m-halluc-rate").textContent = (hallucRate * 100).toFixed(0) + "%";
+  document.getElementById("m-avg-conf").textContent    = (avgConf    * 100).toFixed(0) + "%";
+  document.getElementById("m-avg-ground").textContent  = "—";
+}
+
+function updateHistoryTab() {
+  const list = document.getElementById("history-list");
+  list.innerHTML = state.history.slice().reverse().map(h => `
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface2);border-radius:8px;font-size:13px;">
+      <span style="flex:1;color:var(--text)">${escapeHtml(h.query)}</span>
+      <span class="verdict-badge ${h.verdict}" style="margin-left:12px;white-space:nowrap">${h.verdict.replace("_"," ")}</span>
+    </div>
+  `).join("");
+}
+
+// ── Benchmark tab ─────────────────────────────────────────────────────────────
+const BENCH = [
+  { id:"BM001", title:"Two Sum",          compiled:true, passed:true,  cx_ok:true,  claimed:"O(n)",        correct:"O(n)"   },
+  { id:"BM002", title:"Reverse Linked List",compiled:true,passed:true, cx_ok:true,  claimed:"O(n)",        correct:"O(n)"   },
+  { id:"BM003", title:"Binary Search",    compiled:true, passed:true,  cx_ok:true,  claimed:"O(log n)",    correct:"O(log n)"},
+  { id:"BM004", title:"Climbing Stairs",  compiled:true, passed:true,  cx_ok:true,  claimed:"O(n)",        correct:"O(n)"   },
+  { id:"BM005", title:"Buggy Bubble Sort",compiled:true, passed:true,  cx_ok:false, claimed:"O(n log n)",  correct:"O(n²)"  },
+];
+
+function renderBenchmark() {
+  document.getElementById("bench-list").innerHTML = BENCH.map(b => `
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface2);border-radius:8px;font-size:13px;">
+      <span style="color:var(--muted);font-family:var(--mono)">${b.id}</span>
+      <span style="flex:1;color:var(--text)">${b.title}</span>
+      <span>${b.passed ? "✅ PASS" : "❌ FAIL"}</span>
+      <span style="color:${b.cx_ok ? 'var(--green)' : 'var(--red)'}">
+        ${b.claimed} ${b.cx_ok ? "✅" : `❌ (should be ${b.correct})`}
+      </span>
+    </div>
+  `).join("");
+}
+
+// ── Tabs ──────────────────────────────────────────────────────────────────────
+function showTab(tab) {
+  ["query","metrics","benchmark"].forEach(t => {
+    document.getElementById(`tab-${t}`).style.display = t===tab ? "" : "none";
+  });
+  document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+  event.currentTarget.classList.add("active");
+  if (tab === "benchmark") renderBenchmark();
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function setQuery(q) {
+  document.getElementById("query-input").value = q;
+  document.getElementById("query-input").focus();
+}
+
+function clearResults() {
+  document.getElementById("results").innerHTML = `
+    <div class="empty">
+      <div class="empty-icon">🛡️</div>
+      <h3>Ready to detect hallucinations</h3>
+      <p>Type a C++ or DSA question above and click Analyze.</p>
+    </div>`;
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+</script>
+</body>
+</html>

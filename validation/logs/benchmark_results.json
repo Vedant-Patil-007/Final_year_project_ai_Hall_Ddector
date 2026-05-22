@@ -1,0 +1,72 @@
+[
+  {
+    "id": "BM001",
+    "title": "Two Sum",
+    "compiled": true,
+    "passed": true,
+    "output_match": true,
+    "actual_output": "0 1\n1 2\n0 1",
+    "expected_output": "0 1\n1 2\n0 1",
+    "complexity_correct": true,
+    "claimed_complexity": "O(n)",
+    "correct_complexity": "O(n)",
+    "error_message": "",
+    "pass_at_1": 1.0
+  },
+  {
+    "id": "BM002",
+    "title": "Reverse Linked List",
+    "compiled": true,
+    "passed": true,
+    "output_match": true,
+    "actual_output": "5 4 3 2 1",
+    "expected_output": "5 4 3 2 1",
+    "complexity_correct": true,
+    "claimed_complexity": "O(n)",
+    "correct_complexity": "O(n)",
+    "error_message": "",
+    "pass_at_1": 1.0
+  },
+  {
+    "id": "BM003",
+    "title": "Binary Search",
+    "compiled": true,
+    "passed": true,
+    "output_match": true,
+    "actual_output": "3\n0\n-1",
+    "expected_output": "3\n0\n-1",
+    "complexity_correct": true,
+    "claimed_complexity": "O(log n)",
+    "correct_complexity": "O(log n)",
+    "error_message": "",
+    "pass_at_1": 1.0
+  },
+  {
+    "id": "BM004",
+    "title": "Climbing Stairs (DP)",
+    "compiled": true,
+    "passed": true,
+    "output_match": true,
+    "actual_output": "2\n3\n8\n89",
+    "expected_output": "2\n3\n8\n89",
+    "complexity_correct": true,
+    "claimed_complexity": "O(n)",
+    "correct_complexity": "O(n)",
+    "error_message": "",
+    "pass_at_1": 1.0
+  },
+  {
+    "id": "BM005",
+    "title": "Intentionally Buggy Code",
+    "compiled": true,
+    "passed": true,
+    "output_match": true,
+    "actual_output": "1 2 3 4 5",
+    "expected_output": "1 2 3 4 5",
+    "complexity_correct": false,
+    "claimed_complexity": "O(n log n)",
+    "correct_complexity": "O(n\u00b2)",
+    "error_message": "",
+    "pass_at_1": 1.0
+  }
+]

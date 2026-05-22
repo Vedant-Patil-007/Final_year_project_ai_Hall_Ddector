@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-05-22T23:55:08.891546",
+  "detection": {
+    "total_queries": 5,
+    "safe_count": 2,
+    "needs_review_count": 1,
+    "hallucination_count": 2,
+    "hallucination_rate": 0.4,
+    "safe_rate": 0.4,
+    "avg_confidence_score": 0.427,
+    "avg_grounding_score": 0.407,
+    "confidence_calibration": {
+      "HIGH": 1.0,
+      "MEDIUM": 1.0,
+      "LOW": 0.0,
+      "HALLUCINATION": 0.0
+    }
+  },
+  "benchmark": {
+    "total_problems": 5,
+    "compiled_count": 5,
+    "passed_count": 5,
+    "pass_at_1": 1.0,
+    "complexity_accuracy": 0.8,
+    "compile_rate": 1.0
+  },
+  "rag": {
+    "total_queries": 8,
+    "confidence_distribution": {
+      "LOW": 8
+    }
+  }
+}

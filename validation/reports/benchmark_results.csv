@@ -1,0 +1,6 @@
+id,title,compiled,passed,complexity_correct,claimed_complexity,correct_complexity,pass_at_1
+BM001,Two Sum,True,True,True,O(n),O(n),1.0
+BM002,Reverse Linked List,True,True,True,O(n),O(n),1.0
+BM003,Binary Search,True,True,True,O(log n),O(log n),1.0
+BM004,Climbing Stairs (DP),True,True,True,O(n),O(n),1.0
+BM005,Intentionally Buggy Code,True,True,False,O(n log n),O(n²),1.0

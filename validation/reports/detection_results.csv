@@ -1,0 +1,6 @@
+query,final_verdict,confidence_label,confidence_score,grounding_score,is_grounded,red_flags,complexity_issues,explanation
+What is the time complexity of binary search?,NEEDS_REVIEW,LOW,0.483,0.333,False,,,Low grounding score — answer may contain unverified claims.
+How do I build a heap?,HALLUCINATION,HALLUCINATION,0.0,0.1,False,"Build-heap is O(n), not O(n log n)",,"Red flags detected: Build-heap is O(n), not O(n log n)"
+Can Dijkstra handle negative weights?,HALLUCINATION,HALLUCINATION,0.233,0.333,False,Dijkstra does NOT work with negative weights,,Red flags detected: Dijkstra does NOT work with negative weights
+What is dynamic programming?,SAFE,HIGH,0.75,0.6,True,,,Answer is well-grounded (confidence: HIGH).
+How to sort pairs in C++?,SAFE,MEDIUM,0.667,0.667,True,,,Answer is well-grounded (confidence: MEDIUM).

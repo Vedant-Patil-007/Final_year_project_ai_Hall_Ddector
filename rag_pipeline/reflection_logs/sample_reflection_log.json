@@ -1,0 +1,9 @@
+{
+  "query": "Is build-heap O(n log n)?",
+  "initial_answer": "Yes, building a heap takes O(n log n) time.",
+  "final_answer": "No. Building a heap from an unsorted array is O(n), not O(n log n). Amortized analysis shows most nodes require minimal heapify work.",
+  "final_verdict": "SAFE",
+  "rounds_taken": 1,
+  "resolved": true,
+  "model_used": "gemini-1.5-flash"
+}

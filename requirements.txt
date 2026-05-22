@@ -1,0 +1,32 @@
+# HalluciGuard — Full Project Requirements
+# Install with: pip install -r requirements.txt
+
+# Phase 3 (already installed)
+sentence-transformers>=2.7.0
+chromadb>=0.5.0
+torch>=2.0.0
+transformers>=4.40.0
+
+# Phase 4 — RAG Pipeline
+anthropic>=0.25.0        # Claude API
+openai>=1.30.0           # GPT API (optional)
+langchain>=0.2.0         # optional LangChain wrapper
+
+# Phase 5 — Detection Engine (no extra installs — pure Python)
+
+# Phase 6 — Code Validator
+# Requires g++ installed separately:
+#   Windows: https://www.mingw-w64.org/
+#   Linux:   sudo apt install g++
+
+# Phase 7 — Self Reflection (uses anthropic, already listed)
+
+# Phase 8 — Evaluation (no extra installs — stdlib only)
+
+# Phase 9 — Frontend (open 12_frontend_ui.html in any browser — no install needed)
+
+# Utilities
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+pandas>=2.0.0
+tqdm>=4.66.0

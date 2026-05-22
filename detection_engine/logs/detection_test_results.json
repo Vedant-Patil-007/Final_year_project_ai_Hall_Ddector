@@ -1,0 +1,66 @@
+[
+  {
+    "query": "What is the time complexity of binary search?",
+    "answer": "Binary search runs in O(log n) time by halving the search space each step. Space is O(1) iteratively.",
+    "confidence_score": 0.483,
+    "confidence_label": "LOW",
+    "is_grounded": false,
+    "grounding_score": 0.333,
+    "red_flags": [],
+    "complexity_issues": [],
+    "final_verdict": "NEEDS_REVIEW",
+    "explanation": "Low grounding score \u2014 answer may contain unverified claims."
+  },
+  {
+    "query": "How do I build a heap?",
+    "answer": "Building a heap from an unsorted array takes O(n log n) time using repeated insertions.",
+    "confidence_score": 0.0,
+    "confidence_label": "HALLUCINATION",
+    "is_grounded": false,
+    "grounding_score": 0.1,
+    "red_flags": [
+      "Build-heap is O(n), not O(n log n)"
+    ],
+    "complexity_issues": [],
+    "final_verdict": "HALLUCINATION",
+    "explanation": "Red flags detected: Build-heap is O(n), not O(n log n)"
+  },
+  {
+    "query": "Can Dijkstra handle negative weights?",
+    "answer": "Yes, Dijkstra's algorithm can handle negative edge weights if you use a modified priority queue.",
+    "confidence_score": 0.233,
+    "confidence_label": "HALLUCINATION",
+    "is_grounded": false,
+    "grounding_score": 0.333,
+    "red_flags": [
+      "Dijkstra does NOT work with negative weights"
+    ],
+    "complexity_issues": [],
+    "final_verdict": "HALLUCINATION",
+    "explanation": "Red flags detected: Dijkstra does NOT work with negative weights"
+  },
+  {
+    "query": "What is dynamic programming?",
+    "answer": "Dynamic programming solves problems with overlapping subproblems using memoization or tabulation.",
+    "confidence_score": 0.75,
+    "confidence_label": "HIGH",
+    "is_grounded": true,
+    "grounding_score": 0.6,
+    "red_flags": [],
+    "complexity_issues": [],
+    "final_verdict": "SAFE",
+    "explanation": "Answer is well-grounded (confidence: HIGH)."
+  },
+  {
+    "query": "How to sort pairs in C++?",
+    "answer": "You can use a lambda comparator with std::sort to sort pairs by any field in O(n log n).",
+    "confidence_score": 0.667,
+    "confidence_label": "MEDIUM",
+    "is_grounded": true,
+    "grounding_score": 0.667,
+    "red_flags": [],
+    "complexity_issues": [],
+    "final_verdict": "SAFE",
+    "explanation": "Answer is well-grounded (confidence: MEDIUM)."
+  }
+]
