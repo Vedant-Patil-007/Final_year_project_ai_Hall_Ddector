@@ -1,0 +1,345 @@
+[
+  {
+    "topic": "Pointers",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/language/pointer",
+    "content": "Declares a variable of a pointer or pointer-to-member type. Syntax A pointer declaration is any simple declaration whose declarator has the form * attr ﻿ (optional) cv ﻿ (optional) declarator (1) nested-name-specifier * attr ﻿ (optional) cv ﻿ (optional) declarator (2) 1) Pointer declarator : the declaration S * D ; declares D as a pointer to the type determined by the declaration specifier sequence S . 2) Pointer to member declarator : the declaration S C ::* D ; declares D as a pointer to non-static member of C of type determined by the declaration specifier sequence S . nested-name-specifier - a sequence of names and scope resolution operators :: . It must designate a class type that is not an anonymous union attr - (since C++11) a list of attributes cv - const/volatile qualification which apply to the pointer that is being declared (not to the pointed-to type, whose qualifications are part of declaration specifier sequence) declarator - any declarator other than a reference declarator (there are no pointers to references). It can be another pointer declarator (pointer to pointers are allowed) There are no pointers to references and there are no pointers to bit-fields . Typically, mentions of \"pointers\" without elaboration do not include pointers to (non-static) members. Pointers Every value of pointer type is one of the following: a pointer to an object or function (in which case the pointer is said to point to the object or function), or a pointer past the end of an objec",
+    "chunk_type": "theory"
+  },
+
+  {
+  "topic": "Cycle Detection (Floyd's Algorithm)",
+  "domain": "DSA",
+  "source": "curated",
+  "content": "Floyd's cycle detection uses two pointers — slow moves 1 step, fast moves 2 steps. If they meet, a cycle exists. Time O(n), Space O(1). Also called tortoise and hare algorithm.",
+  "complexity": {"time": "O(n)", "space": "O(1)"},
+  "use_cases": ["Linked list cycle detection", "Finding cycle start", "Duplicate detection"],
+  "chunk_type": "theory"
+},
+{
+  "topic": "Two Sum Problem",
+  "domain": "DSA",
+  "source": "curated",
+  "content": "Two Sum: find two numbers in an array that add up to a target value. Use a hash map to store each number's index. For each element check if complement (target minus current) exists in map. One pass O(n) time O(n) space.",
+  "complexity": {"time": "O(n)", "space": "O(n)"},
+  "use_cases": ["Pair sum problems", "Complement lookup", "Hash map practice"],
+  "chunk_type": "theory"
+},
+{
+  "topic": "Lambda Comparator Sort",
+  "domain": "C++",
+  "source": "curated",
+  "content": "Sort pairs or custom objects using a lambda comparator passed to std::sort. To sort vector of pairs by second element descending: sort(v.begin(), v.end(), [](auto& a, auto& b){ return a.second > b.second; }). Time O(n log n).",
+  "complexity": {"time": "O(n log n)", "space": "O(log n)"},
+  "use_cases": ["Custom sort order", "Multi-criteria sorting", "Sorting structs"],
+  "chunk_type": "theory"
+},
+  {
+    "topic": "References",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/language/reference",
+    "content": "Declares a named variable as a reference, that is, an alias to an already-existing object or function. Syntax A reference variable declaration is any simple declaration whose declarator has the form & attr ﻿ (optional) declarator (1) && attr ﻿ (optional) declarator (2) (since C++11) 1) Lvalue reference declarator : the declaration S & D ; declares D as an lvalue reference to the type determined by decl-specifier-seq S . 2) Rvalue reference declarator : the declaration S && D ; declares D as an rvalue reference to the type determined by decl-specifier-seq S . declarator - any declarator except another reference declarator (there are no references to references) attr - (since C++11) list of attributes A reference is required to be initialized to refer to a valid object or function: see reference initialization . The type “reference to (possibly cv-qualified) void ” cannot be formed. Reference types cannot be cv-qualified at the top level; there is no syntax for that in declaration, and if a qualification is added to a typedef-name or decltype specifier, (since C++11) or type template parameter , it is ignored. References are not objects; they do not necessarily occupy storage, although the compiler may allocate storage if it is necessary to implement the desired semantics (e.g. a non-static data member of reference type usually increases the size of the class by the amount necessary to store a memory address). Because references are not objects, there are no arrays of reference",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Classes",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/language/class",
+    "content": "Classes are user-defined types, defined by class-specifier, which appears in decl-specifier-seq of the declaration syntax. Syntax The class specifier has the following syntax: class-key attr ﻿ (optional) class-head-name class-property-specs ﻿ (optional) base-clause ﻿ (optional) { member-specification } (1) class-key attr ﻿ (optional) base-clause ﻿ (optional) { member-specification } (2) 1) Named class definition 2) Unnamed class definition class-key - one of class , struct and union . The keywords class and struct are identical except for the default member access and the default base class access . If it is union , the declaration introduces a union type . attr - (since C++11) any number of attributes , may include alignas specifier class-head-name - the name of the class that's being defined, optionally qualified class-property-specs - A list of the following specifiers, each specifier is allowed at most once in each sequence. base-clause - list of one or more base classes and the model of inheritance used for each (see derived class ) member-specification - list of access specifiers, member object and member function declarations and definitions ( see below ) Forward declaration A declaration of the following form class-key attr identifier ; Declares a class type which will be defined later in this scope. Until the definition appears, this class name has incomplete type . This allows classes that refer to each other: class Vector ; // forward declaration class Matrix { // ",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Templates",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/language/templates",
+    "content": "A template is a C++ entity that defines one of the following: a family of classes ( class template ), which may be nested classes a family of functions ( function template ), which may be member functions an alias to a family of types ( alias template ) (since C++11) a family of variables ( variable template ) (since C++14) a concept ( constraints and concepts ) (since C++20) Templates are parameterized by one or more template parameters , of three kinds: type template parameters, non-type template parameters, and template template parameters. When template arguments are provided, or, for function and class (since C++17) templates only, deduced, they are substituted for the template parameters to obtain a specialization of the template, that is, a specific type or a specific function lvalue. Specializations may also be provided explicitly: full specializations are allowed for class , variable (since C++14) and function templates, partial specializations are only allowed for class templates and variable templates (since C++14) . When a class template specialization is referenced in context that requires a complete object type, or when a function template specialization is referenced in context that requires a function definition to exist, the template is instantiated (the code for it is actually compiled), unless the template was already explicitly specialized or explicitly instantiated. Instantiation of a class template does not instantiate any of its member functions unless ",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "STL Vector",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/container/vector",
+    "content": "Defined in header <vector> template < class T , class Allocator = std :: allocator < T > > class vector ; (1) namespace pmr { template < class T > using vector = std :: vector < T , std :: pmr :: polymorphic_allocator < T >> ; } (2) (since C++17) 1) std::vector is a sequence container that encapsulates dynamic size arrays. 2) std::pmr::vector is an alias template that uses a polymorphic allocator . The elements are stored contiguously, which means that elements can be accessed not only through iterators, but also using offsets to regular pointers to elements. This means that a pointer to an element of a vector may be passed to any function that expects a pointer to an element of an array. The storage of the vector is handled automatically, being expanded as needed. Vectors usually occupy more space than static arrays, because more memory is allocated to handle future growth. This way a vector does not need to reallocate each time an element is inserted, but only when the additional memory is exhausted. The total amount of allocated memory can be queried using capacity() function. Extra memory can be returned to the system via a call to shrink_to_fit() [ 1 ] . Reallocations are usually costly operations in terms of performance. The reserve() function can be used to eliminate reallocations if the number of elements is known beforehand. The complexity (efficiency) of common operations on vectors is as follows: Random access - constant 𝓞(1) . Insertion or removal of elements at t",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "STL Map",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/container/map",
+    "content": "Defined in header <map> template < class Key , class T , class Compare = std :: less < Key > , class Allocator = std :: allocator < std :: pair < const Key , T >> > class map ; (1) namespace pmr { template < class Key , class T , class Compare = std :: less < Key > > using map = std :: map < Key , T , Compare , std :: pmr :: polymorphic_allocator < std :: pair < const Key , T >>> ; } (2) (since C++17) std::map is a sorted associative container that contains key-value pairs with unique keys. Keys are sorted by using the comparison function Compare . Search, removal, and insertion operations have logarithmic complexity. Maps are usually implemented as Red–black trees . Iterators of std::map iterate in ascending order of keys, where ascending is defined by the comparison that was used for construction. That is, given m , a std::map it_l and it_r , dereferenceable iterators to m , with it_l < it_r . m . value_comp ()( * it_l , * it_r ) == true (least to greatest if using the default comparison). Everywhere the standard library uses the Compare requirements, uniqueness is determined by using the equivalence relation. In imprecise terms, two objects a and b are considered equivalent (not unique) if neither compares less than the other: ! comp ( a , b ) && ! comp ( b , a ) . std::map meets the requirements of Container , AllocatorAwareContainer , AssociativeContainer and ReversibleContainer . All member functions of std::map are constexpr : it is possible to create and use std::map ",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "STL Unordered Map",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/container/unordered_map",
+    "content": "Defined in header <unordered_map> template < class Key , class T , class Hash = std :: hash < Key > , class KeyEqual = std :: equal_to < Key > , class Allocator = std :: allocator < std :: pair < const Key , T >> > class unordered_map ; (1) (since C++11) namespace pmr { template < class Key , class T , class Hash = std :: hash < Key > , class KeyEqual = std :: equal_to < Key > > using unordered_map = std :: unordered_map < Key , T , Hash , KeyEqual , std :: pmr :: polymorphic_allocator < std :: pair < const Key , T >>> ; } (2) (since C++17) std::unordered_map is an associative container that contains key-value pairs with unique keys. Search, insertion, and removal of elements have average constant-time complexity. Internally, the elements are not sorted in any particular order, but organized into buckets. Which bucket an element is placed into depends entirely on the hash of its key. Keys with the same hash code appear in the same bucket. This allows fast access to individual elements, since once the hash is computed, it refers to the bucket containing the element. Two keys are considered equivalent if the map's key equality predicate returns true when passed those keys. If two keys are equivalent, the hash function must return the same value for both keys. std::unordered_map meets the requirements of Container , AllocatorAwareContainer , UnorderedAssociativeContainer . All member functions of std::unordered_map are constexpr : it is possible to create and use std::unordered_",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "STL Set",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/container/set",
+    "content": "Defined in header <set> template < class Key , class Compare = std :: less < Key > , class Allocator = std :: allocator < Key > > class set ; (1) namespace pmr { template < class Key , class Compare = std :: less < Key > > using set = std :: set < Key , Compare , std :: pmr :: polymorphic_allocator < Key >> ; } (2) (since C++17) std::set is an associative container that contains a sorted set of unique objects of type Key . Sorting is done using the key comparison function Compare . Search, removal, and insertion operations have logarithmic complexity. Sets are usually implemented as Red–black trees . Everywhere the standard library uses the Compare requirements, uniqueness is determined by using the equivalence relation. In imprecise terms, two objects a and b are considered equivalent if neither compares less than the other: ! comp ( a , b ) && ! comp ( b , a ) . std::set meets the requirements of Container , AllocatorAwareContainer , AssociativeContainer and ReversibleContainer . All member functions of std::set are constexpr : it is possible to create and use std::set objects in the evaluation of a constant expression. However, defining a constexpr std::set variable is generally an error, because constant evaluation requires any dynamically allocated storage to be released in the same evaluation, which is usually not the case with std::set 's initializer. (since C++26) Template parameters This section is incomplete Reason: Add descriptions of the template parameters. Membe",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "STL Stack",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/container/stack",
+    "content": "Defined in header <stack> template < class T , class Container = std :: deque < T > > class stack ; The std::stack class is a container adaptor that gives the programmer the functionality of a stack - specifically, a LIFO (last-in, first-out) data structure. The class template acts as a wrapper to the underlying container - only a specific set of functions is provided. The stack pushes and pops the element from the back of the underlying container, known as the top of the stack. All member functions of std::stack are constexpr : it is possible to create and use std::stack objects in the evaluation of a constant expression. However, defining a constexpr std::stack variable is generally an error, because constant evaluation requires any dynamically allocated storage to be released in the same evaluation, which is usually not the case with std::stack 's initializer. (since C++26) Template parameters T - The type of the stored elements. The program is ill-formed if T is not the same type as Container::value_type . Container - The type of the underlying container to use to store the elements. The container must satisfy the requirements of SequenceContainer . Additionally, it must provide the following functions with the usual semantics : back() , e.g., std::vector::back() , push_back() , e.g., std::deque::push_back() , pop_back() , e.g., std::list::pop_back() . The standard containers std::vector (including std::vector<bool> ), std::deque and std::list satisfy these requirements. ",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "STL Queue",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/container/queue",
+    "content": "Defined in header <queue> template < class T , class Container = std :: deque < T > > class queue ; The std::queue class template is a container adaptor that gives the functionality of a queue - specifically, a FIFO (first-in, first-out) data structure. The class template acts as a wrapper to the underlying container - only a specific set of functions is provided. The queue pushes the elements on the back of the underlying container and pops them from the front. All member functions of std::queue are constexpr : it is possible to create and use std::queue objects in the evaluation of a constant expression. However, defining a constexpr std::queue variable is generally an error, because constant evaluation requires any dynamically allocated storage to be released in the same evaluation, which is usually not the case with std::queue 's initializer. (since C++26) Template parameters T - The type of the stored elements. The program is ill-formed if T is not the same type as Container::value_type . Container - The type of the underlying container to use to store the elements. The container must satisfy the requirements of SequenceContainer . Additionally, it must provide the following functions with the usual semantics : back() , e.g., std::deque::back() , front() , e.g. std::list::front() , push_back() , e.g., std::deque::push_back() , pop_front() , e.g., std::list::pop_front() . The standard containers std::deque and std::list satisfy these requirements. Member types Member type",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Smart Pointers",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/memory",
+    "content": "Smart pointers (since C++11) Smart pointers enable automatic, exception-safe, object lifetime management. Defined in header <memory> Pointer categories unique_ptr (C++11) smart pointer with unique object ownership semantics (class template) [edit] shared_ptr (C++11) smart pointer with shared object ownership semantics (class template) [edit] weak_ptr (C++11) weak reference to an object managed by std::shared_ptr (class template) [edit] auto_ptr (deprecated in C++11) (removed in C++17) smart pointer with strict object ownership semantics (class template) [edit] Helper classes owner_less (C++11) provides mixed-type owner-based ordering of shared and weak pointers (class template) [edit] owner_hash (C++26) provides owner-based hashing for shared and weak pointers (class) [edit] owner_equal (C++26) provides mixed-type owner-based equal comparisons of shared and weak pointers (class) [edit] enable_shared_from_this (C++11) allows an object to create a shared_ptr referring to itself (class template) [edit] bad_weak_ptr (C++11) exception thrown when accessing a weak_ptr which refers to already destroyed object (class) [edit] default_delete (C++11) default deleter for std::unique_ptr (class template) [edit] Smart pointer adaptors (since C++23) out_ptr_t (C++23) interoperates with foreign pointer setters and resets a smart pointer on destruction (class template) [edit] out_ptr (C++23) creates an out_ptr_t with an associated smart pointer and resetting arguments (function template) [edi",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Lambda Functions",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/language/lambda",
+    "content": "Constructs a closure (an unnamed function object capable of capturing variables in scope). Syntax Lambda expressions without an explicit template parameter list (possibly non-generic) [ captures ﻿ ] front-attr ﻿ (optional) ( params ﻿ ) specs ﻿ (optional) except ﻿ (optional) back-attr ﻿ (optional) trailing ﻿ (optional) requires ﻿ (optional) contract-specs ﻿ (optional) { body } (1) [ captures ﻿ ] { body } (2) (until C++23) [ captures ﻿ ] front-attr ﻿ (optional) trailing ﻿ (optional) contract-specs ﻿ (optional) { body } (2) (since C++23) [ captures ﻿ ] front-attr ﻿ (optional) except back-attr ﻿ (optional) trailing ﻿ (optional) contract-specs ﻿ (optional) { body } (3) (since C++23) [ captures ﻿ ] front-attr ﻿ (optional) specs except ﻿ (optional) back-attr ﻿ (optional) trailing ﻿ (optional) contract-specs ﻿ (optional) { body } (4) (since C++23) Lambda expressions with an explicit template parameter list (always generic) (since C++20) [ captures ﻿ ] < tparams ﻿ > t-requires ﻿ (optional) front-attr ﻿ (optional) ( params ﻿ ) specs ﻿ (optional) except ﻿ (optional) back-attr ﻿ (optional) trailing ﻿ (optional) requires ﻿ (optional) contract-specs ﻿ (optional) { body } (1) [ captures ﻿ ] < tparams ﻿ > t-requires ﻿ (optional) { body } (2) (until C++23) [ captures ﻿ ] < tparams ﻿ > t-requires ﻿ (optional) front-attr ﻿ (optional) trailing ﻿ (optional) contract-specs ﻿ (optional) { body } (2) (since C++23) [ captures ﻿ ] < tparams ﻿ > t-requires ﻿ (optional) front-attr ﻿ (optional) except ba",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Move Semantics",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/language/move_constructor",
+    "content": "A move constructor is a constructor which can be called with an argument of the same class type and copies the content of the argument, possibly mutating the argument. Syntax class-name ﻿ ( parameter-list ﻿ ); (1) class-name ﻿ ( parameter-list ﻿ ) function-body (2) class-name ﻿ ( single-parameter-list ﻿ ) = default; (3) class-name ﻿ ( parameter-list ﻿ ) = delete; (4) class-name ﻿ :: class-name ﻿ ( parameter-list ﻿ ) function-body (5) class-name ﻿ :: class-name ﻿ ( single-parameter-list ﻿ ) = default; (6) class-name - the class whose move constructor is being declared parameter-list - a non-empty parameter list satisfying all following conditions: given the class type as T , the first parameter is of type T && , const T && , volatile T && or const volatile T && , and either there are no other parameters, or all other parameters have default arguments single-parameter-list - a parameter list of only one parameter, which is of type T && , const T && , volatile T && or const volatile T && and does not have a default argument function-body - the function body of the move constructor Explanation 1) Declaration of a move constructor inside of class definition. 2-4) Definition of a move constructor inside of class definition. 3) The move constructor is explicitly-defaulted. 4) The move constructor is deleted. 5,6) Definition of a move constructor outside of class definition (the class must contain a declaration (1) ). 6) The move constructor is explicitly-defaulted. struct X { X ( X ",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Sorting",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/algorithm/sort",
+    "content": "Defined in header <algorithm> template < class RandomIt > void sort ( RandomIt first , RandomIt last ); (1) (constexpr since C++20) template < class ExecutionPolicy , class RandomIt > void sort ( ExecutionPolicy && policy , RandomIt first , RandomIt last ); (2) (since C++17) template < class RandomIt , class Compare > void sort ( RandomIt first , RandomIt last , Compare comp ); (3) (constexpr since C++20) template < class ExecutionPolicy , class RandomIt , class Compare > void sort ( ExecutionPolicy && policy , RandomIt first , RandomIt last , Compare comp ); (4) (since C++17) Sorts the elements in the range [ first , last ) in non-descending order. The order of equal elements is not guaranteed to be preserved. 1) Elements are sorted with respect to operator < (until C++20) std :: less {} (since C++20) . 3) Elements are sorted with respect to comp . 2,4) Same as (1,3) , but executed according to policy . These overloads participate in overload resolution only if all following conditions are satisfied: std :: is_execution_policy_v < std :: decay_t < ExecutionPolicy >> is true . (until C++20) std :: is_execution_policy_v < std :: remove_cvref_t < ExecutionPolicy >> is true . (since C++20) If any of the following conditions is satisfied, the behavior is undefined: The type of * first is not Swappable . (until C++11) RandomIt is not ValueSwappable . The type of * first is not MoveConstructible . The type of * first is not MoveAssignable . (since C++11) Parameters first, last - th",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Binary Search",
+    "domain": "C++",
+    "source": "https://en.cppreference.com/w/cpp/algorithm/binary_search",
+    "content": "Defined in header <algorithm> (1) template < class ForwardIt , class T > bool binary_search ( ForwardIt first , ForwardIt last , const T & value ); (constexpr since C++20) (until C++26) template < class ForwardIt , class T = typename std :: iterator_traits < ForwardIt >:: value_type > constexpr bool binary_search ( ForwardIt first , ForwardIt last , const T & value ); (since C++26) (2) template < class ForwardIt , class T , class Compare > bool binary_search ( ForwardIt first , ForwardIt last , const T & value , Compare comp ); (constexpr since C++20) (until C++26) template < class ForwardIt , class T = typename std :: iterator_traits < ForwardIt >:: value_type , class Compare > constexpr bool binary_search ( ForwardIt first , ForwardIt last , const T & value , Compare comp ); (since C++26) Checks if an element equivalent to value appears within the partitioned range [ first , last ) . 1) The equivalence is checked using operator < : If ! bool ( * iter < value ) && ! bool ( value < * iter ) is true for some iterator iter in [ first , last ) , returns true . Otherwise returns false . If any of the following conditions is satisfied, the behavior is undefined: For any element elem of [ first , last ) , bool ( elem < value ) does not imply ! bool ( value < elem ) . The elements elem of [ first , last ) are not partitioned with respect to expressions bool ( elem < value ) and ! bool ( value < elem ) . (until C++20) Equivalent to std :: binary_search ( first , last , value , std ::",
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Array",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "An array is a collection of elements stored at contiguous memory locations. Access is O(1), insertion/deletion at end is O(1) amortized, but O(n) at arbitrary positions.",
+    "complexity": {
+      "access": "O(1)",
+      "search": "O(n)",
+      "insert": "O(n)",
+      "delete": "O(n)"
+    },
+    "use_cases": [
+      "Random access",
+      "Cache-friendly iteration",
+      "Matrix representation"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Linked List",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "A linked list is a linear data structure where elements are stored in nodes, each pointing to the next. Insertion/deletion at head is O(1), but search is O(n).",
+    "complexity": {
+      "access": "O(n)",
+      "search": "O(n)",
+      "insert": "O(1)",
+      "delete": "O(1)"
+    },
+    "use_cases": [
+      "Dynamic size",
+      "Frequent insertions/deletions",
+      "Implementing stacks/queues"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Stack",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "A stack is a LIFO (Last In First Out) data structure. Push and pop operations are O(1). Used in function call management, expression evaluation, and backtracking.",
+    "complexity": {
+      "push": "O(1)",
+      "pop": "O(1)",
+      "peek": "O(1)",
+      "search": "O(n)"
+    },
+    "use_cases": [
+      "Function call stack",
+      "Undo operations",
+      "Expression parsing",
+      "DFS"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Queue",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "A queue is a FIFO (First In First Out) data structure. Enqueue and dequeue are O(1). Used in BFS, scheduling, and buffering.",
+    "complexity": {
+      "enqueue": "O(1)",
+      "dequeue": "O(1)",
+      "peek": "O(1)",
+      "search": "O(n)"
+    },
+    "use_cases": [
+      "BFS traversal",
+      "Task scheduling",
+      "Print spooling",
+      "Level-order traversal"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Binary Search Tree",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "A BST is a binary tree where left child < parent < right child. Average case operations are O(log n), but worst case (skewed) is O(n).",
+    "complexity": {
+      "search": "O(log n) avg",
+      "insert": "O(log n) avg",
+      "delete": "O(log n) avg"
+    },
+    "use_cases": [
+      "Ordered data storage",
+      "Range queries",
+      "In-order traversal gives sorted output"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Hash Table",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "A hash table maps keys to values using a hash function. Average case O(1) for search, insert, delete. Worst case O(n) with hash collisions.",
+    "complexity": {
+      "search": "O(1) avg",
+      "insert": "O(1) avg",
+      "delete": "O(1) avg"
+    },
+    "use_cases": [
+      "Fast lookups",
+      "Frequency counting",
+      "Caching",
+      "Deduplication"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Binary Search",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "Binary search finds a target in a sorted array by repeatedly halving the search space. Time complexity O(log n), space O(1) iteratively.",
+    "complexity": {
+      "time": "O(log n)",
+      "space": "O(1)"
+    },
+    "use_cases": [
+      "Sorted array search",
+      "Finding boundaries",
+      "Optimization problems"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Merge Sort",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "Merge sort divides the array in half, recursively sorts both halves, and merges them. Guaranteed O(n log n) in all cases. Space complexity O(n).",
+    "complexity": {
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n log n)",
+      "space": "O(n)"
+    },
+    "use_cases": [
+      "Stable sort",
+      "Linked list sorting",
+      "External sorting"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Quick Sort",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "Quick sort picks a pivot and partitions the array around it. Average O(n log n), worst case O(n²) with bad pivot. In-place with O(log n) stack space.",
+    "complexity": {
+      "best": "O(n log n)",
+      "average": "O(n log n)",
+      "worst": "O(n²)",
+      "space": "O(log n)"
+    },
+    "use_cases": [
+      "General purpose sorting",
+      "Cache-friendly",
+      "In-place sorting"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Dynamic Programming",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "DP solves problems by breaking them into overlapping subproblems and storing results (memoization/tabulation). Key property: optimal substructure + overlapping subproblems.",
+    "complexity": {
+      "general": "Depends on states and transitions"
+    },
+    "use_cases": [
+      "Fibonacci",
+      "Knapsack",
+      "Longest Common Subsequence",
+      "Shortest path"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Graph BFS",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "Breadth-First Search explores nodes level by level using a queue. Time O(V+E), Space O(V). Finds shortest path in unweighted graphs.",
+    "complexity": {
+      "time": "O(V+E)",
+      "space": "O(V)"
+    },
+    "use_cases": [
+      "Shortest path (unweighted)",
+      "Level-order traversal",
+      "Connected components"
+    ],
+    "chunk_type": "theory"
+  },
+  {
+    "topic": "Graph DFS",
+    "domain": "DSA",
+    "source": "curated",
+    "content": "Depth-First Search explores as deep as possible before backtracking using a stack (or recursion). Time O(V+E), Space O(V).",
+    "complexity": {
+      "time": "O(V+E)",
+      "space": "O(V)"
+    },
+    "use_cases": [
+      "Cycle detection",
+      "Topological sort",
+      "Path finding",
+      "Connected components"
+    ],
+    "chunk_type": "theory"
+  }
+]
