@@ -1,42 +1,40 @@
 """
-Phase 4 - Script 7: RAG Pipeline (Google Gemini Version - FREE)
-Retrieves relevant chunks from ChromaDB, builds a grounded prompt,
-and calls Google Gemini API (free tier) to generate a cited answer.
+Phase 4 - Script 7: RAG Pipeline (Google Gemini - Free Tier Fixed)
+Uses gemini-1.5-flash-8b which has genuine free quota.
 
 Setup:
-  1. Get free API key: https://aistudio.google.com/app/apikey
-  2. pip install google-generativeai
-  3. Set key: $env:GEMINI_API_KEY = "AIza-your-key-here"   (Windows PowerShell)
-              export GEMINI_API_KEY="AIza-your-key-here"   (Linux/Mac)
+  pip install google-genai
+  $env:GEMINI_API_KEY = "AIza-your-key-here"
 """
 
 import os
 import json
+import time
 import chromadb
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 from sentence_transformers import SentenceTransformer
 
 # ─── Config ───────────────────────────────────────────────────────────────────
 CHROMA_DB_DIR   = "embeddings/chroma_db"
 COLLECTION_NAME = "hallucination_kb"
 EMBED_MODEL     = "BAAI/bge-base-en"
-TOP_K           = 4        # chunks to retrieve per query
-GEMINI_MODEL    = "gemini-1.5-flash"   # free tier model
+TOP_K           = 4
+GEMINI_MODEL    = "gemini-1.5-flash-8b"   # genuinely free, 1500 req/day
 
 GEMINI_API_KEY  = os.environ.get("GEMINI_API_KEY", "")
+DELAY_BETWEEN   = 4   # seconds between queries to avoid rate limits
 
 LOG_DIR = "rag_pipeline/logs"
 os.makedirs(LOG_DIR, exist_ok=True)
 
-# ─── Validate API key ─────────────────────────────────────────────────────────
 if not GEMINI_API_KEY:
     print("ERROR: GEMINI_API_KEY not set!")
     print("  Windows : $env:GEMINI_API_KEY = 'AIza-your-key'")
-    print("  Linux   : export GEMINI_API_KEY='AIza-your-key'")
     print("  Get key : https://aistudio.google.com/app/apikey")
     exit(1)
 
-genai.configure(api_key=GEMINI_API_KEY)
+client = genai.Client(api_key=GEMINI_API_KEY)
 
 # ─── RAG System Prompt ────────────────────────────────────────────────────────
 SYSTEM_PROMPT = """You are an expert AI coding assistant specializing in C++ and Data Structures & Algorithms (DSA).
@@ -52,15 +50,14 @@ STRICT RULES:
 6. For code questions, always mention edge cases.
 
 Format your response EXACTLY as:
-ANSWER: <your answer here on one line>
-SOURCES: <list the chunk numbers you used, e.g. Chunk 1, Chunk 2>
-CONFIDENCE: <HIGH, MEDIUM, or LOW based on how well the context supports the answer>
+ANSWER: <your answer here>
+SOURCES: <chunk numbers used, e.g. Chunk 1, Chunk 2>
+CONFIDENCE: <HIGH, MEDIUM, or LOW>
 """
 
 # ─── Retrieval ────────────────────────────────────────────────────────────────
 
 def retrieve_chunks(collection, embed_model, query: str, top_k: int) -> list:
-    """Embed query and retrieve top_k most relevant chunks from ChromaDB."""
     query_emb = embed_model.encode(
         f"Represent this sentence for searching relevant passages: {query}",
         normalize_embeddings=True
@@ -87,7 +84,6 @@ def retrieve_chunks(collection, embed_model, query: str, top_k: int) -> list:
 
 
 def build_rag_prompt(query: str, chunks: list) -> str:
-    """Build the full RAG prompt with retrieved context injected."""
     context_block = ""
     for i, chunk in enumerate(chunks, 1):
         meta   = chunk["metadata"]
@@ -98,35 +94,47 @@ def build_rag_prompt(query: str, chunks: list) -> str:
             f"[Chunk {i}] Topic: {topic} | Domain: {domain} | Similarity: {sim}\n"
             f"{chunk['text']}\n\n"
         )
-
     return (
         f"USER QUESTION:\n{query}\n\n"
         f"RETRIEVED CONTEXT:\n{context_block}"
-        f"Answer the question using ONLY the context above. "
-        f"Follow the exact format: ANSWER: / SOURCES: / CONFIDENCE:"
+        f"Answer using ONLY the context above. "
+        f"Format: ANSWER: / SOURCES: / CONFIDENCE:"
     )
 
 
-# ─── Gemini API Call ──────────────────────────────────────────────────────────
+# ─── Gemini API Call with retry ───────────────────────────────────────────────
 
-def call_gemini(prompt: str) -> str:
-    """Call Google Gemini API with system prompt + user prompt."""
-    try:
-        model = genai.GenerativeModel(
-            model_name=GEMINI_MODEL,
-            system_instruction=SYSTEM_PROMPT,
-        )
-        response = model.generate_content(prompt)
-        return response.text
-    except Exception as e:
-        print(f"  [Gemini API Error] {e}")
-        return f"ANSWER: Error calling Gemini API: {e}\nSOURCES: None\nCONFIDENCE: LOW"
+def call_gemini(prompt: str, retries: int = 3) -> str:
+    for attempt in range(retries):
+        try:
+            response = client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    max_output_tokens=1024,
+                    temperature=0.2,
+                ),
+            )
+            return response.text
+
+        except Exception as e:
+            err = str(e)
+            if "429" in err or "RESOURCE_EXHAUSTED" in err:
+                # Extract retry delay from error if possible
+                wait = 30 * (attempt + 1)
+                print(f"  [Rate limit] Waiting {wait}s before retry {attempt+1}/{retries}...")
+                time.sleep(wait)
+            else:
+                print(f"  [Gemini Error] {e}")
+                return f"ANSWER: API error: {e}\nSOURCES: None\nCONFIDENCE: LOW"
+
+    return "ANSWER: Failed after retries — rate limit exceeded.\nSOURCES: None\nCONFIDENCE: LOW"
 
 
-# ─── Parse LLM Response ───────────────────────────────────────────────────────
+# ─── Parse Response ───────────────────────────────────────────────────────────
 
 def parse_response(raw: str) -> tuple:
-    """Extract ANSWER, SOURCES, CONFIDENCE from LLM response."""
     answer     = ""
     sources    = ""
     confidence = "UNKNOWN"
@@ -134,17 +142,15 @@ def parse_response(raw: str) -> tuple:
     for line in raw.splitlines():
         line = line.strip()
         if line.startswith("ANSWER:"):
-            answer = line.replace("ANSWER:", "").strip()
+            answer     = line.replace("ANSWER:", "").strip()
         elif line.startswith("SOURCES:"):
-            sources = line.replace("SOURCES:", "").strip()
+            sources    = line.replace("SOURCES:", "").strip()
         elif line.startswith("CONFIDENCE:"):
             confidence = line.replace("CONFIDENCE:", "").strip().upper()
-            # normalize
-            if "HIGH"   in confidence: confidence = "HIGH"
-            elif "MED"  in confidence: confidence = "MEDIUM"
-            elif "LOW"  in confidence: confidence = "LOW"
+            if "HIGH"  in confidence: confidence = "HIGH"
+            elif "MED" in confidence: confidence = "MEDIUM"
+            elif "LOW" in confidence: confidence = "LOW"
 
-    # Fallback if LLM didn't follow format exactly
     if not answer:
         answer = raw.strip()
 
@@ -154,23 +160,9 @@ def parse_response(raw: str) -> tuple:
 # ─── Full RAG Query ───────────────────────────────────────────────────────────
 
 def rag_query(collection, embed_model, query: str, verbose=True) -> dict:
-    """
-    Full RAG pipeline:
-      1. Retrieve relevant chunks from ChromaDB
-      2. Build grounded prompt
-      3. Call Gemini API
-      4. Parse and return structured result
-    """
-    # 1. Retrieve
-    chunks = retrieve_chunks(collection, embed_model, query, TOP_K)
-
-    # 2. Build prompt
-    prompt = build_rag_prompt(query, chunks)
-
-    # 3. Generate
+    chunks       = retrieve_chunks(collection, embed_model, query, TOP_K)
+    prompt       = build_rag_prompt(query, chunks)
     raw_response = call_gemini(prompt)
-
-    # 4. Parse
     answer, sources, confidence = parse_response(raw_response)
 
     result = {
@@ -187,7 +179,7 @@ def rag_query(collection, embed_model, query: str, verbose=True) -> dict:
         print(f"\n{'='*65}")
         print(f"QUERY     : {query}")
         print(f"{'─'*65}")
-        print(f"ANSWER    : {answer}")
+        print(f"ANSWER    : {answer[:300]}")
         print(f"SOURCES   : {sources}")
         print(f"CONFIDENCE: {confidence}")
         print(f"TOP SIM   : {top_sim}")
@@ -201,12 +193,10 @@ def rag_query(collection, embed_model, query: str, verbose=True) -> dict:
 
 
 def save_log(results: list):
-    """Save query results to JSON log (excluding raw embeddings)."""
     path = os.path.join(LOG_DIR, "rag_query_log.json")
     clean = []
     for r in results:
-        entry = {k: v for k, v in r.items() if k not in ("chunks",)}
-        # Add simplified chunk info
+        entry = {k: v for k, v in r.items() if k != "chunks"}
         entry["chunk_topics"] = [
             c["metadata"].get("topic") or c["metadata"].get("title", "—")
             for c in r.get("chunks", [])
@@ -224,12 +214,12 @@ def main():
     embed_model = SentenceTransformer(EMBED_MODEL)
 
     print(f"Connecting to ChromaDB: {CHROMA_DB_DIR}")
-    client     = chromadb.PersistentClient(path=CHROMA_DB_DIR)
-    collection = client.get_collection(COLLECTION_NAME)
+    chroma_client = chromadb.PersistentClient(path=CHROMA_DB_DIR)
+    collection    = chroma_client.get_collection(COLLECTION_NAME)
     print(f"Collection loaded: {collection.count()} documents")
-    print(f"Using LLM: Google Gemini ({GEMINI_MODEL}) — FREE tier\n")
+    print(f"Using LLM       : {GEMINI_MODEL} (free tier — 1500 req/day)")
+    print(f"Delay between   : {DELAY_BETWEEN}s (to stay within rate limits)\n")
 
-    # Demo queries — mix of safe and hallucination-prone
     demo_queries = [
         "What is the time complexity of binary search?",
         "How do I detect a cycle in a linked list in C++?",
@@ -242,13 +232,17 @@ def main():
     ]
 
     results = []
-    for query in demo_queries:
+    for i, query in enumerate(demo_queries):
         result = rag_query(collection, embed_model, query)
         results.append(result)
+        # Polite delay between requests to avoid hitting per-minute limit
+        if i < len(demo_queries) - 1:
+            print(f"  ⏳ Waiting {DELAY_BETWEEN}s before next query...")
+            time.sleep(DELAY_BETWEEN)
 
     save_log(results)
     print(f"\n✅ Phase 4 complete. Ran {len(results)} RAG queries.")
-    print("   Next: run 8_hallucination_detection.py to check answers for hallucinations.")
+    print("   Next: run 8_hallucination_detection.py")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,10 @@
 [
   {
     "query": "What is the time complexity of binary search?",
-    "answer": "Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "answer": "API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
     "sources": "None",
     "confidence": "LOW",
-    "raw": "ANSWER: Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\nSOURCES: None\nCONFIDENCE: LOW",
+    "raw": "ANSWER: API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}\nSOURCES: None\nCONFIDENCE: LOW",
     "chunk_topics": [
       "Binary Search",
       "—",
@@ -14,10 +14,10 @@
   },
   {
     "query": "How do I detect a cycle in a linked list in C++?",
-    "answer": "Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "answer": "API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
     "sources": "None",
     "confidence": "LOW",
-    "raw": "ANSWER: Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\nSOURCES: None\nCONFIDENCE: LOW",
+    "raw": "ANSWER: API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}\nSOURCES: None\nCONFIDENCE: LOW",
     "chunk_topics": [
       "Cycle Detection (Floyd's Algorithm)",
       "Binary Search",
@@ -27,10 +27,10 @@
   },
   {
     "query": "Can Dijkstra's algorithm handle negative edge weights?",
-    "answer": "Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "answer": "API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
     "sources": "None",
     "confidence": "LOW",
-    "raw": "ANSWER: Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\nSOURCES: None\nCONFIDENCE: LOW",
+    "raw": "ANSWER: API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}\nSOURCES: None\nCONFIDENCE: LOW",
     "chunk_topics": [
       "—",
       "Graph BFS",
@@ -40,10 +40,10 @@
   },
   {
     "query": "What is the space complexity of merge sort?",
-    "answer": "Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "answer": "API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
     "sources": "None",
     "confidence": "LOW",
-    "raw": "ANSWER: Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\nSOURCES: None\nCONFIDENCE: LOW",
+    "raw": "ANSWER: API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}\nSOURCES: None\nCONFIDENCE: LOW",
     "chunk_topics": [
       "—",
       "Merge Sort",
@@ -53,10 +53,10 @@
   },
   {
     "query": "Write a C++ function to find two numbers that sum to a target.",
-    "answer": "Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "answer": "API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
     "sources": "None",
     "confidence": "LOW",
-    "raw": "ANSWER: Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\nSOURCES: None\nCONFIDENCE: LOW",
+    "raw": "ANSWER: API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}\nSOURCES: None\nCONFIDENCE: LOW",
     "chunk_topics": [
       "Two Sum Problem",
       "—",
@@ -66,10 +66,10 @@
   },
   {
     "query": "Is building a heap from an array O(n) or O(n log n)?",
-    "answer": "Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "answer": "API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
     "sources": "None",
     "confidence": "LOW",
-    "raw": "ANSWER: Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\nSOURCES: None\nCONFIDENCE: LOW",
+    "raw": "ANSWER: API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}\nSOURCES: None\nCONFIDENCE: LOW",
     "chunk_topics": [
       "—",
       "—",
@@ -79,10 +79,10 @@
   },
   {
     "query": "What is dynamic programming and when should I use memoization?",
-    "answer": "Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "answer": "API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
     "sources": "None",
     "confidence": "LOW",
-    "raw": "ANSWER: Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\nSOURCES: None\nCONFIDENCE: LOW",
+    "raw": "ANSWER: API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}\nSOURCES: None\nCONFIDENCE: LOW",
     "chunk_topics": [
       "Dynamic Programming",
       "—",
@@ -92,10 +92,10 @@
   },
   {
     "query": "Does std::map maintain sorted order in C++?",
-    "answer": "Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.",
+    "answer": "API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}",
     "sources": "None",
     "confidence": "LOW",
-    "raw": "ANSWER: Error calling Gemini API: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.\nSOURCES: None\nCONFIDENCE: LOW",
+    "raw": "ANSWER: API error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/gemini-1.5-flash-8b is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}\nSOURCES: None\nCONFIDENCE: LOW",
     "chunk_topics": [
       "—",
       "STL Unordered Map",
